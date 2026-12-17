@@ -1,0 +1,31 @@
+﻿ID,Kiểm tra,Method,URL,Body,Kết quả mong đợi,Kết quả thực tế,Pass/Fail
+TC01,Danh sách bài viết,GET,/posts,,"Status 200, 100 bài","Status 200, 100 bài",Pass
+TC02,Danh sách bình luận,GET,/comments,,"Status 200, 500 bình luận","Status 200, 500 bình luận",Pass
+TC03,Danh sách album,GET,/albums,,"Status 200, 100 album","Status 200, 100 album",Pass
+TC04,Danh sách ảnh,GET,/photos,,"Status 200, 5000 ảnh","Status 200, 5000 ảnh",Pass
+TC05,Danh sách việc cần làm,GET,/todos,,"Status 200, 200 việc","Status 200, 200 việc",Pass
+TC06,Danh sách người dùng,GET,/users,,"Status 200, 10 người","Status 200, 10 người",Pass
+TC07,Chi tiết bài viết,GET,/posts/1,,"Status 200, có userId, id, title, body","Status 200, có userId, id, title, body",Pass
+TC08,Bài cuối cùng,GET,/posts/100,,"Status 200, id = 100","Status 200, id = 100",Pass
+TC09,Chi tiết người dùng,GET,/users/1,,"Status 200, username = Bret","Status 200, username = Bret",Pass
+TC10,Cấu trúc bình luận,GET,/comments/1,,"Status 200, có postId, name, email, body","Status 200, có postId, name, email, body",Pass
+TC11,Bình luận của bài,GET,/posts/1/comments,,"Status 200, 5 bình luận","Status 200, 5 bình luận",Pass
+TC12,Lọc bình luận theo bài,GET,/comments?postId=1,,"Status 200, mọi mục postId = 1","Status 200, mọi mục postId = 1",Pass
+TC13,Lọc bài theo người dùng,GET,/posts?userId=1,,"Status 200, mọi mục userId = 1","Status 200, mọi mục userId = 1",Pass
+TC14,Bài của người dùng,GET,/users/1/posts,,"Status 200, 10 bài","Status 200, 10 bài",Pass
+TC15,Ảnh trong album,GET,/albums/1/photos,,"Status 200, 50 ảnh","Status 200, 50 ảnh",Pass
+TC16,Việc đã xong,GET,/todos?completed=true,,"Status 200, mọi mục completed = true","Status 200, mọi mục completed = true",Pass
+TC17,Giới hạn số bản ghi,GET,/posts?_limit=5,,"Status 200, 5 bài","Status 200, 5 bài",Pass
+TC18,Lọc không có kết quả,GET,/posts?userId=999,,"Status 200, mảng rỗng","Status 200, mảng rỗng",Pass
+TC19,ID = 0,GET,/posts/0,,"Status 404, {}","Status 404, {}",Pass
+TC20,ID âm,GET,/posts/-1,,"Status 404, {}","Status 404, {}",Pass
+TC21,ID quá lớn,GET,/posts/9999,,"Status 404, {}","Status 404, {}",Pass
+TC22,ID là chữ,GET,/posts/abc,,"Status 404, {}","Status 404, {}",Pass
+TC23,Đường dẫn sai,GET,/khongtontai,,"Status 404, {}","Status 404, {}",Pass
+TC24,Tạo bài,POST,/posts,"{""title"": ""Test"", ""body"": ""Noi dung"", ""userId"": 1}","Status 201, có id mới","Status 201, có id mới",Pass
+TC25,Tạo bài body rỗng,POST,/posts,{},"Status 201, có id mới","Status 201, có id mới",Pass
+TC26,POST vào một bài,POST,/posts/1,"{""title"": ""Test"", ""body"": ""Noi dung"", ""userId"": 1}","Status 404, {}","Status 404, {}",Pass
+TC27,Sửa toàn bộ bài,PUT,/posts/1,"{""title"": ""Test"", ""body"": ""Noi dung"", ""userId"": 1}","Status 200, title = Test","Status 200, title = Test",Pass
+TC28,Sửa một phần bài,PATCH,/posts/1,"{""title"": ""Moi""}","Status 200, title = Moi","Status 200, title = Moi",Pass
+TC29,Sửa bài không tồn tại,PUT,/posts/9999,"{""title"": ""Test"", ""body"": ""Noi dung"", ""userId"": 1}",Status 404,Status 404,Pass
+TC30,Xoá bài không tồn tại,DELETE,/posts/9999,,Status 404,Không đúng mong đợi,Fail
